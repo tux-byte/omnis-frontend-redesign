@@ -7,48 +7,41 @@ import './ui.css'
 export const DISCORD_URL = getCommunity().discordUrl
 
 type Size = 'md' | 'lg' | 'xl'
+/** paper: light button for ink and color plates; ink: dark button for paper pages; line: quiet outline. */
+type Tone = 'paper' | 'ink' | 'line'
 
-/** Primary conversion: always the axis gradient, always opens the official invite. */
-export function DiscordCTA({ children = 'Entrar no Discord', size = 'md', className = '', ...rest }:
-  AnchorHTMLAttributes<HTMLAnchorElement> & { size?: Size }) {
+/** Primary conversion: always opens the official invite. */
+export function DiscordCTA({ children = 'Entrar no Discord', size = 'md', tone = 'paper', className = '', ...rest }:
+  AnchorHTMLAttributes<HTMLAnchorElement> & { size?: Size; tone?: Tone }) {
   return (
-    <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className={`btn btn-axis btn-${size} ${className}`} {...rest}>
+    <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className={`btn btn-${tone} btn-${size} ${className}`} {...rest}>
       <DiscordGlyph />
       <span>{children}</span>
       <span className="sr-only"> (abre o Discord em nova aba)</span>
-      <Arrow />
     </a>
   )
 }
 
-export function ButtonLink({ children, variant = 'ghost', size = 'md', className = '', ...rest }:
-  LinkProps & { variant?: 'ghost' | 'paper'; size?: Size }) {
+export function ButtonLink({ children, tone = 'line', size = 'md', className = '', ...rest }:
+  LinkProps & { tone?: Tone; size?: Size }) {
   return (
-    <Link viewTransition className={`btn btn-${variant} btn-${size} ${className}`} {...rest}>
+    <Link viewTransition className={`btn btn-${tone} btn-${size} ${className}`} {...rest}>
       <span>{children}</span>
-      <Arrow />
     </Link>
   )
 }
 
+/** Printed label. */
 export function Tag({ children, tone = 'line' }: { children: ReactNode; tone?: 'line' | 'thesis' | 'antithesis' | 'live' }) {
   return <span className={`tag tag-${tone}`}>{children}</span>
 }
 
-/** Marks where data comes from — required on every mock or snapshot block. */
+/** Rubber stamp saying where the data comes from — required on every mock or snapshot block. */
 export function DemoBadge({ provenance }: { provenance: Provenance | { source: 'mock' } }) {
   if (provenance.source === 'mock')
-    return <span className="demo-badge" title="Dados fictícios criados para a demonstração">dados de demonstração</span>
+    return <span className="stamp" title="Dados fictícios criados para a demonstração">dados de demonstração</span>
   const d = new Date(provenance.capturedAt + 'T12:00:00-03:00').toLocaleDateString('pt-BR')
-  return <span className="demo-badge" title="Dados públicos publicados pela OMNIS em omnis.gg">snapshot omnis.gg · {d}</span>
-}
-
-export function Arrow({ className = '' }: { className?: string }) {
-  return (
-    <svg className={`arrow ${className}`} viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  )
+  return <span className="stamp" title="Dados públicos publicados pela OMNIS em omnis.gg">snapshot omnis.gg · {d}</span>
 }
 
 export function DiscordGlyph() {

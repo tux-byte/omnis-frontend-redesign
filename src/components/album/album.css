@@ -1,0 +1,221 @@
+/* Album primitives: surfaces, figurinha, slot, roll, foil, sticker toy. Tokens in styles/tokens.css. */
+
+/* ---------- Surfaces: every page is printed on one of four stocks ---------- */
+[data-surface] { color: var(--ink); background: var(--bg); }
+[data-surface="ink"] {
+  --bg: var(--color-ink); --ink: var(--color-paper); --ink-2: var(--color-mute);
+  --slot-bg: #0c0812; --slot-line: var(--color-line-2); --slot-ink: var(--color-mute);
+  --stamp: var(--color-mute);
+}
+[data-surface="paper"] {
+  --bg: var(--color-paper); --ink: var(--color-ink-on); --ink-2: var(--color-ink-soft);
+  --slot-bg: var(--color-paper-2); --slot-line: #c9baa1; --slot-ink: var(--color-ink-soft);
+  --stamp: var(--color-ink-soft);
+  color-scheme: light;
+}
+[data-surface="violet"] {
+  --bg: var(--color-violet); --ink: var(--color-ink-on); --ink-2: var(--color-ink-on);
+  --slot-bg: #7f2bc4; --slot-line: #a95cf0; --slot-ink: var(--color-paper);
+  --stamp: var(--color-ink-on);
+  color-scheme: light;
+}
+[data-surface="cyan"] {
+  --bg: var(--color-cyan); --ink: var(--color-ink-on); --ink-2: var(--color-ink-soft);
+  --slot-bg: #22c3e0; --slot-line: #16a2bd; --slot-ink: var(--color-ink-on);
+  --stamp: var(--color-ink-on);
+  color-scheme: light;
+}
+[data-surface]:not([data-surface="ink"]) ::selection { background: var(--color-ink); color: var(--color-paper); }
+[data-surface]:not([data-surface="ink"]) :focus-visible { outline-color: var(--color-ink); }
+
+/* ---------- Figurinha ---------- */
+.fig {
+  --w: var(--slot);
+  width: var(--w);
+  flex: none;
+  margin: 0;
+  rotate: var(--tilt, 0deg);
+}
+.fig[data-size="s"] { --w: calc(var(--slot) * 0.78); }
+.fig[data-size="l"] { --w: calc(var(--slot) * 1.25); }
+.fig-face {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  aspect-ratio: 3 / 4;
+  padding: var(--sticker-border) var(--sticker-border) 0;
+  border-radius: var(--radius-sticker);
+  background: var(--color-paper);
+  color: var(--color-ink-on);
+  box-shadow: var(--shadow-sticker);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  a:hover .fig-face, button:hover .fig-face, .fig[data-lift]:hover .fig-face { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+}
+.fig-plate {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--radius-sticker) - var(--sticker-border));
+  background: var(--plate, var(--color-violet));
+  min-height: 0;
+}
+.fig[data-tone="violet"] { --plate: var(--color-violet); }
+.fig[data-tone="cyan"] { --plate: var(--color-cyan); }
+.fig[data-tone="paper"] { --plate: var(--color-paper-2); }
+.fig[data-tone="ink"] { --plate: var(--color-ink-3); }
+.fig[data-tone="ink"] .fig-n, .fig[data-tone="ink"] .fig-mono { color: var(--color-paper); }
+.fig[data-tone="ink"] .fig-n { padding: 0.12em 0.28em; margin: -0.12em -0.28em; border-radius: 3px; background: var(--color-ink); }
+.fig-n {
+  position: absolute; z-index: 2; top: 0.45em; left: 0.55em;
+  font-size: calc(var(--w) * 0.1); line-height: 1;
+  color: var(--color-ink-on);
+}
+.fig-art { position: absolute; inset: 0; }
+.fig-art > img, .fig-art > video, .fig-video { width: 100%; height: 100%; object-fit: cover; }
+.fig-mono {
+  position: absolute; left: 0.04em; bottom: -0.14em;
+  font-size: calc(var(--w) * 0.72);
+  font-stretch: 75%; font-weight: 800; line-height: 1; letter-spacing: -0.04em;
+  color: var(--color-ink-on);
+}
+.fig-band {
+  display: grid; align-content: center; gap: 0.15em;
+  min-height: calc(var(--w) * 0.26);
+  padding: 0.4em 0.15em 0.5em;
+  text-align: center;
+}
+.fig-name {
+  font-size: max(0.75rem, calc(var(--w) * 0.088));
+  font-stretch: 75%; font-weight: 800; line-height: 1; letter-spacing: 0.01em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.fig-note {
+  font-size: max(0.6875rem, calc(var(--w) * 0.062));
+  line-height: 1.15;
+  color: var(--color-ink-soft);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* ---------- Slot ---------- */
+.slot {
+  --w: var(--slot);
+  width: var(--w);
+  flex: none;
+  aspect-ratio: 3 / 4;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  padding: calc(var(--w) * 0.07);
+  border-radius: var(--radius-sticker);
+  background: var(--slot-bg, #0c0812);
+  color: var(--slot-ink, var(--color-mute));
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.28), inset 0 0 0 1px var(--slot-line, var(--color-line-2));
+  text-align: center;
+  text-decoration: none;
+}
+.slot[data-size="s"] { --w: calc(var(--slot) * 0.78); }
+.slot[data-size="l"] { --w: calc(var(--slot) * 1.25); }
+.slot-n { justify-self: start; font-size: calc(var(--w) * 0.1); line-height: 1; }
+.slot-mark { align-self: center; width: 62%; color: var(--slot-line, var(--color-line-2)); }
+.slot-mark .phi-beam { fill: none; stroke: currentColor; stroke-width: 5; }
+.slot-mark .phi-owl path { stroke: currentColor; }
+.slot-label {
+  font-size: max(0.75rem, calc(var(--w) * 0.085));
+  font-stretch: 75%; font-weight: 800; line-height: 1.05; text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+a.slot { transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+a.slot:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  a.slot:hover { --slot-line: currentColor; color: var(--ink, var(--color-paper)); }
+}
+
+/* ---------- Roll (odometer) ---------- */
+.roll { display: inline-flex; font-variant-numeric: tabular-nums; }
+.roll-d { display: inline-block; height: 1.1em; overflow: hidden; }
+.roll-col { display: flex; flex-direction: column; transition: transform 560ms var(--ease-out); }
+.roll-col > span, .roll-s { display: block; height: 1.1em; line-height: 1.1em; }
+
+/* ---------- Foil (adapted from 21st "Iridescent Foil", retinted to the OMNIS axis) ---------- */
+.foil {
+  --foil-shift: 0%; --foil-y-shift: 0%;
+  --glare-x: 50%; --glare-y: 50%;
+  --shine-angle: 135deg; --shine-opacity: 0.55;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  contain: layout paint style;
+  background: #cb7cfd;
+}
+.foil-base, .foil-film, .foil-pearl, .foil-shine, .foil-glare { position: absolute; pointer-events: none; background-repeat: no-repeat; }
+.foil-base, .foil-film, .foil-pearl, .foil-shine { inset: -48%; }
+.foil-glare, .foil-content { position: absolute; inset: 0; }
+.foil-base {
+  z-index: 0;
+  background:
+    linear-gradient(112deg, transparent 0 26%, rgb(0 224 247 / 0.22) 32%, rgb(133 233 253 / 0.2) 38%, transparent 46%,
+      rgb(218 75 252 / 0.22) 56%, rgb(165 195 254 / 0.2) 64%, transparent 74%),
+    linear-gradient(135deg, #da4bfc 0%, #cb7cfd 22%, #a5c3fe 44%, #85e9fd 58%, #60e3e2 78%, #00e0f7 100%);
+  background-position: var(--foil-shift) center, center;
+  background-size: 320% 100%, 100% 100%;
+  filter: saturate(1.15) contrast(1.08);
+}
+.foil-film {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 16% 28%, rgb(218 75 252 / 0.28), transparent 48%),
+    radial-gradient(ellipse at 66% 18%, rgb(0 224 247 / 0.26), transparent 52%),
+    radial-gradient(ellipse at 78% 70%, rgb(165 195 254 / 0.28), transparent 56%),
+    radial-gradient(ellipse at 38% 82%, rgb(203 124 253 / 0.26), transparent 52%);
+  background-position:
+    calc(var(--foil-shift) * -0.2) calc(var(--foil-y-shift) * 0.3),
+    calc(var(--foil-shift) * 0.5) calc(var(--foil-y-shift) * -0.2),
+    calc(var(--foil-shift) * -0.4) calc(var(--foil-y-shift) * 0.5),
+    calc(var(--foil-shift) * 0.35) calc(var(--foil-y-shift) * 0.25);
+  background-size: 150% 150%, 160% 160%, 145% 145%, 155% 155%;
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
+.foil-pearl {
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at calc(var(--glare-x) * 0.9) calc(var(--glare-y) * 0.85), rgb(244 239 230 / 0.5), transparent 54%),
+    linear-gradient(112deg, rgb(244 239 230 / 0.3), transparent 28%, rgb(18 13 26 / 0.16) 48%, rgb(244 239 230 / 0.28) 72%, transparent);
+  background-position: center, var(--foil-shift) center;
+  background-size: 100% 100%, 180% 100%;
+  mix-blend-mode: soft-light;
+}
+.foil-content { z-index: 3; }
+.foil-shine {
+  z-index: 4;
+  background: linear-gradient(var(--shine-angle), transparent 0%, rgb(255 255 255 / 0.05) 14%, rgb(255 255 255 / 0.5) 31%,
+    rgb(18 13 26 / 0.18) 52%, rgb(0 224 247 / 0.14) 64%, rgb(218 75 252 / 0.14) 74%, rgb(255 255 255 / 0.3) 88%, transparent);
+  background-position: calc(50% + (var(--glare-x) - 50%) * 0.35) calc(50% + (var(--glare-y) - 50%) * 0.24);
+  background-size: 220% 100%;
+  mix-blend-mode: screen;
+  opacity: calc(var(--shine-opacity) * 0.7);
+}
+.foil-glare {
+  z-index: 5;
+  background: radial-gradient(circle at var(--glare-x) var(--glare-y), rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.12) 12%, transparent 40%);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+.fig-plate.foil { background: #cb7cfd; }
+
+/* ---------- Sticker toy (React Bits Sticker Peel tray) ---------- */
+.toy { position: relative; min-height: calc(var(--slot) * 1.15); }
+.toy-still {
+  position: absolute; left: 50%; top: 50%;
+  width: min(62%, 190px); height: auto;
+  translate: -50% -50%; rotate: -7deg;
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.4));
+}
+.toy-hint {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  font-size: var(--text-micro); font-stretch: 75%; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  text-align: center; color: var(--ink-2, var(--color-mute));
+  pointer-events: none;
+}
+@media (hover: none) { .toy-hint { display: none; } }

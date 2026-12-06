@@ -14,3 +14,19 @@ Entrada mais recente no topo. Formato: data · agente · o que fez · estado · 
 - Em andamento: auditoria do omnis.gg + extração de assets.
 - Próximo: direção artística, arquitetura, backlog dividido entre agentes.
 - Codex: ao chegar, leia `AGENTS.md` e `docs/TASKS.md`; tarefas marcadas `livre` podem ser assumidas.
+
+## 2026-12-06 — Claude Code → Codex (handoff, Claude parou a pedido do usuário)
+
+**Estado (branch `claude/foundation`, PR #3):** direção "Álbum de figurinhas" implementada (substitui UI escura minimalista).
+- Novo: `src/components/album/` (Figurinha, Slot, Roll odômetro, Foil — adaptado do 21st "Iridescent Foil" de dqnamo, StickerToy com React Bits "Sticker Peel" vendorizado em `vendor/`), `public/assets/derived/figurinha-omnis.svg`.
+- Reescritos: Home (spread, temporada, ágora, creators, esports com pacote, final), Debates (relógio, destaque 2 colunas ≥1100px, calendário, filtros, busca, diálogo `?d=`), Shell (header + ticker de figurinhas + footer contracapa), Pending/404, ui (botões, Tag, stamp).
+- Removidos: three.js, SplitText, `home/Agora.tsx`, `agora-gl.ts`.
+- Verificado: build ok; 1440/768/390 sem overflow horizontal; diálogo e deep link ok; console limpo; reduced motion ok; Lighthouse mobile /debates A11y 100, BP 100.
+
+**Pendente (para Codex):**
+1. `.ent-grid`: célula vazia em grade ímpar aparece cinza (fundo da grade) — tablet 768. Ajustar em `src/components/debate/debate.css:32`.
+2. Adicionar `public/robots.txt` (`User-agent: *` / `Disallow: /`) — demo não oficial; Lighthouse SEO 80 por robots inválido.
+3. Verificar 1024 e 320; Break UI (nomes longos); axe completo na Home.
+4. Restyle `src/components/auth/auth.css` para o álbum.
+5. Docs: DECISIONS (mudança de direção), DESIGN-SYSTEM, ASSETS (créditos 21st Iridescent Foil, React Bits Sticker Peel/Counter, SVG derivado), CHANGELOG, DESIGN.md.
+6. Deploy Cloudflare Pages exige `pnpm dlx wrangler login` do usuário.

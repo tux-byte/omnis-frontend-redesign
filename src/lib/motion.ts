@@ -1,10 +1,9 @@
 import { useLayoutEffect, useRef, type DependencyList, type RefObject } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { SplitText } from 'gsap/SplitText'
 import Lenis from 'lenis'
 
-gsap.registerPlugin(ScrollTrigger, SplitText)
+gsap.registerPlugin(ScrollTrigger)
 
 /** Mirrors tokens.css motion tokens. */
 export const ease = { out: 'expo.out', inOut: 'power3.inOut', soft: 'power2.out' } as const
@@ -53,4 +52,4 @@ export function scrollToEl(target: string | HTMLElement) {
   else el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
 }
 
-export { gsap, ScrollTrigger, SplitText }
+export { gsap, ScrollTrigger }
