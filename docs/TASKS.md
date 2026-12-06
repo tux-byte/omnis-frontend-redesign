@@ -17,13 +17,13 @@ Tarefas `Codex` não reclamadas até o próximo handoff podem ser assumidas por 
 ## Fase 1 — Núcleo (Claude Code)
 | # | Tarefa | Dono | Status |
 |---|---|---|---|
-| T-010 | Scaffold Vite/React/TS/Tailwind, tokens, base CSS, fontes, lint | Claude Code | doing |
-| T-011 | Camada de dados (`DataSource`, snapshot de debates, mocks) | Claude Code | todo |
-| T-012 | Marca em SVG: `PhiMark`, `Wordmark`, `Owl` (substitui WebP 1,3 MB) | Claude Code | todo |
-| T-013 | Shell: Header, MobileMenu, Ticker, Footer, skip link, transições de página | Claude Code | todo |
-| T-014 | Home: hero Ágora (WebGL + fallback), debates, criadores, manifesto, CTA final | Claude Code | todo |
-| T-015 | Fluxo de ingresso no Discord (`DiscordCTA`, `JoinRing`) | Claude Code | todo |
-| T-016 | /debates: duelo, calendário, timeline com filtro/busca, diálogo, relógio BRT | Claude Code | todo |
+| T-010 | Scaffold Vite/React/TS/Tailwind, tokens, base CSS, fontes, lint | Claude Code | review |
+| T-011 | Camada de dados (`DataSource`, snapshot de debates, mocks) | Claude Code | review |
+| T-012 | Marca em SVG: `PhiMark`, `Wordmark`, `Owl` (substitui WebP 1,3 MB) | Claude Code | review |
+| T-013 | Shell: Header, MobileMenu, Ticker, Footer, skip link, transições de página | Claude Code | review |
+| T-014 | Home: hero Ágora (WebGL + fallback), debates, criadores, manifesto, CTA final | Claude Code | review |
+| T-015 | Fluxo de ingresso no Discord (`DiscordCTA`, `JoinRing`) | Claude Code | review |
+| T-016 | /debates: duelo, calendário, timeline com filtro/busca, diálogo, relógio BRT | Claude Code | review |
 | T-017 | Deploy Cloudflare Pages + `_redirects`/`_headers` | Claude Code | todo |
 
 ## Fase 2 — Páginas (Codex)

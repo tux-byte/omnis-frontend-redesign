@@ -1,0 +1,53 @@
+/* OMNIS design tokens — source of truth. See docs/DESIGN-SYSTEM.md §2. */
+@theme {
+  --color-ink: #0d0d0d;
+  --color-ink-2: #121214;
+  --color-ink-3: #18181b;
+  --color-paper: #f2f2f2;
+  --color-mute: #9a9a9a;
+  --color-faint: #6b6b6b;
+  --color-line: #262626;
+  --color-line-2: #3a3a3a;
+  --color-thesis: #b455ff;
+  --color-antithesis: #35e0ff;
+
+  --font-sans: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+  --text-micro: clamp(0.6875rem, 0.66rem + 0.1vw, 0.75rem);
+  --text-sm: clamp(0.8125rem, 0.79rem + 0.12vw, 0.875rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --text-2xl: clamp(2.5rem, 1.8rem + 3.2vw, 4.5rem);
+  --text-3xl: clamp(3.5rem, 2rem + 7vw, 8rem);
+  --text-display: clamp(4rem, 1rem + 14vw, 17rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --breakpoint-xs: 26rem;
+}
+
+:root {
+  --grad-axis: linear-gradient(180deg, #da4bfc 0%, #cb7cfd 20%, #a5c3fe 40%, #85e9fd 50%, #60e3e2 80%, #00e2e9 90%, #00e0f7 100%);
+  --grad-axis-x: linear-gradient(90deg, #da4bfc 0%, #cb7cfd 20%, #a5c3fe 40%, #85e9fd 50%, #60e3e2 80%, #00e2e9 90%, #00e0f7 100%);
+
+  --dur-fast: 180ms;
+  --dur-base: 420ms;
+  --dur-slow: 900ms;
+  --dur-epic: 1600ms;
+
+  --gutter: clamp(16px, 2vw, 32px);
+  --margin: clamp(20px, 5vw, 80px);
+  --section: clamp(96px, 14vh, 200px);
+  --header-h: 72px;
+  --measure: 62ch;
+
+  --z-grain: 1;
+  --z-content: 2;
+  --z-header: 50;
+  --z-overlay: 80;
+  --z-dialog: 90;
+  --z-toast: 100;
+}

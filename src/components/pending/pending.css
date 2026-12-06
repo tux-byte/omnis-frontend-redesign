@@ -1,0 +1,7 @@
+.pend { min-height: 100svh; display: grid; align-content: center; gap: 20px; padding-top: calc(var(--header-h) + 80px); padding-bottom: 96px; }
+.pend-mark { width: 56px; color: var(--color-paper); }
+.pend-eb { color: var(--color-mute); }
+.pend-h { font-size: var(--text-3xl); }
+.pend-q { font-size: var(--text-xl); color: var(--color-mute); max-width: 24ch; line-height: 1.1; }
+.pend-note { color: var(--color-faint); font-size: var(--text-sm); max-width: 52ch; }
+.pend-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }

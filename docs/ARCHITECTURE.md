@@ -17,58 +17,52 @@ Autor: **Claude Code** (2026-12-06). Decisões em `docs/DECISIONS.md` (D-002 a D
 
 Sem backend. Sem Supabase/LiveKit de produção. Sem coleta de credenciais.
 
-## Estrutura
+## Estrutura (implementada — Claude Code, 2026-12-06)
 ```
 src/
-  main.tsx                 # bootstrap + router
-  routes.tsx               # mapa de rotas (espelha omnis.gg)
+  main.tsx                 # bootstrap + RouterProvider
+  routes.tsx               # mapa de rotas (espelha omnis.gg); páginas lazy exportam `Component`
   styles/
-    tokens.css             # design tokens (@theme)
-    base.css               # reset, tipografia, grain, foco, reduced-motion
+    tokens.css             # design tokens (@theme + :root)
+    index.css              # base, tipografia, grain, foco, View Transitions, reduced-motion
   lib/
-    motion.ts              # eases/durações GSAP + registro de plugins
-    smooth-scroll.ts       # Lenis (condicional)
-    a11y.ts                # prefersReducedMotion, etc.
+    motion.ts              # GSAP (ScrollTrigger, SplitText), eases/durações, useGsap, Lenis condicional
+    useNow.ts              # relógio React (contagens regressivas, status pelo relógio)
   data/
     types.ts               # contratos (Debate, Creator, Game, Reel, Room, Member…)
-    source.ts              # DataSource: interface única da camada de dados
-    sources/
-      snapshot/            # dados públicos capturados de omnis.gg (data de captura em cada arquivo)
-      mock/                # dados fictícios — sempre `isMock: true`, exibidos com <DemoBadge/>
-    index.ts               # escolhe a fonte (VITE_DATA_SOURCE=snapshot|mock|api)
+    sources/snapshot/      # dados públicos capturados de omnis.gg (capturedAt)
+    sources/mock/          # dados fictícios — sempre `isMock: true`, exibidos com <DemoBadge/>
+    index.ts               # ÚNICO ponto de integração: getDebates, getStageStatus, getCreators… + helpers BRT
   components/
-    brand/                 # PhiMark, Wordmark, Owl
-    layout/                # Shell, Header, MobileMenu, Footer, Ticker
-    ui/                    # Button, Tag, Status, Dialog, DemoBadge, RevealText
-    discord/               # DiscordCTA, JoinRing
-    debates/               # DebateDuel, DebateCalendar, DebateTimeline, DebateDialog, BrtClock
-    home/                  # AgoraCanvas (+ fallback), sections
-    community/ esports/ reels/ calls/ profile/ auth/   # zonas do Codex (ver TASKS)
-  pages/                   # um arquivo por rota, export `Component`
+    brand/                 # PhiMark, Wordmark, Owl (SVG traçado do logo oficial)
+    layout/                # Shell, Header, Ticker, MobileMenu, Footer
+    ui/                    # DiscordCTA, ButtonLink, Tag, DemoBadge
+    auth/                  # AuthDialog (demo, D-007)
+    debate/                # Duel, Countdown, When, StatusTag, DebateDialog
+    home/                  # Agora (hero; SVG + three.js lazy em agora-gl.ts)
+    pending/               # página provisória das rotas da Fase 2
+  pages/                   # um arquivo por rota
 public/
   assets/original/         # originais intocados (ver docs/ASSETS.md)
-  assets/brand/            # derivados otimizados
+  assets/brand/            # derivados (omnis-logo.svg, phi.svg)
   _redirects  _headers
 ```
 
 ## Rotas (paridade com o original)
-`/` · `/comunidade` · `/debates` · `/esports` · `/esports/xadrez` · `/esports/valorant` · `/curtos` · `/curtos/:id` · `/calls` · `/calls/:room` · `/u/:handle` · `/privacidade` → link original · `/termos` → link original · `*` (404).
+`/` · `/comunidade` · `/debates` · `/esports` · `/esports/xadrez` · `/esports/valorant` · `/curtos` · `/curtos/:id` · `/calls` · `/calls/:room` · `/u/:handle` · Privacidade e Termos → links para as páginas originais em omnis.gg (rodapé) · `*` (404).
 Diálogos: conta (demo), detalhe de debate, comentários/curtidas/compartilhar (curtos).
 
 ## Camada de dados
+Funções síncronas em `src/data/index.ts` — as páginas importam só daqui:
 ```ts
-interface DataSource {
-  debates(): Promise<Debate[]>
-  stageStatus(now: Date): Promise<StageStatus>
-  creators(): Promise<Creator[]>
-  community(): Promise<CommunityInfo>     // membros, frentes
-  presence(): Promise<Member[]>           // mock
-  games(): Promise<Game[]>
-  reels(): Promise<Reel[]>                // mock
-  rooms(): Promise<Room[]>                // mock
-  profile(handle: string): Promise<Profile | null> // mock
-}
+getDebates(now?): Debate[]          // status calculado pelo relógio (statusAt): scheduled → live (2h30) → done
+getUpcoming(now?): Debate[]
+getStageStatus(now?): StageStatus   // live | opening-today | closed (+ next)
+getCreators() getCommunity() getGames() getTickerPhrases()   // snapshot
+getPresence() getRooms() getReels()                          // mock
+brtTime/brtDay/brtLong/brtYMD…      // formatação America/Sao_Paulo
 ```
+Para integrar o backend real, troque o corpo dessas funções (ou torne-as assíncronas com loaders do React Router) mantendo os tipos — ver `docs/INTEGRATION.md` (T-034).
 - `snapshot`: dados que a própria OMNIS publica (agenda de debates, textos institucionais, modalidades) com `capturedAt`.
 - `mock`: tudo que é UGC ou exige conta. Todo objeto mock tem `isMock: true`; a UI mostra `DemoBadge`.
 - `api` (futuro): implementação que chama o backend original (Supabase RPC/REST, LiveKit) — ver `docs/INTEGRATION.md`.
