@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
+    color-scheme: dark;
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--color-line-2) var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    caret-color: var(--color-cyan);
+  }
+  body {
+    min-height: 100svh;
+    font-size: var(--text-base);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+  ::selection { background: var(--color-cyan); color: var(--color-ink-on); }
+  em, .serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { color: inherit; text-decoration: none; }
+  a:where(:not([class])) { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  img, video, svg, canvas { display: block; max-width: 100%; }
+  button { cursor: pointer; }
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 3px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  [hidden] { display: none !important; }
+  input::placeholder { color: var(--color-faint); }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 1560px; margin-inline: auto; padding-inline: var(--margin); }
+  /* Condensed heavy: the album's printed voice (names, numbers, headings). */
+  .cond { font-stretch: 75%; font-weight: 800; letter-spacing: -0.01em; line-height: 0.92; }
+  .num { font-variant-numeric: tabular-nums; font-stretch: 75%; font-weight: 700; }
+  .display { font-size: var(--text-display); font-weight: 800; letter-spacing: -0.035em; line-height: 0.9; }
+}
+
+/* Page transitions (View Transitions API): the next page slides over like a turned album page. */
+@supports (view-transition-name: none) {
+  ::view-transition-old(root) { animation: vt-out 360ms var(--ease-in-out) both; }
+  ::view-transition-new(root) { animation: vt-in 560ms var(--ease-drawer) both; }
+}
+@keyframes vt-out { to { opacity: 0.4; transform: translateX(-4%); } }
+@keyframes vt-in { from { transform: translateX(8%); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

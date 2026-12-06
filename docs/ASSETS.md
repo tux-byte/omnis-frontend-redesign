@@ -5,6 +5,13 @@ Originais preservados em `public/assets/original/` — **não editar**. Versões
 
 **Autorização de uso**: todos os itens são propriedade da OMNIS (ou de terceiros indicados) e são usados **somente** nesta demonstração privada apresentada aos responsáveis pela comunidade. Uso público fora da demo exige autorização expressa da OMNIS. Status: `pendente de confirmação pela OMNIS`.
 
+## Derivados (`public/assets/brand/` e `src/components/brand/`) — Claude Code
+| Arquivo | Base | Observação |
+|---|---|---|
+| `omnis-logo.svg` (3,1 kB) | `embed_omnis.png` 1609 px, traçado com potrace | Letras e ® traçados; anel e eixo reconstruídos por geometria medida; gradiente oficial de 8 stops |
+| `phi.svg` | idem | Só a marca Φ (favicon/ícone) |
+| `Owl` em `Brand.tsx` | quadros da animação de `omnis-logo-v2.webp` | **Redesenho-homenagem**, não é o vetor oficial — substituir quando a OMNIS fornecer o arquivo |
+
 ## branding/
 | Arquivo | Origem | Formato | Finalidade | Observação |
 |---|---|---|---|---|

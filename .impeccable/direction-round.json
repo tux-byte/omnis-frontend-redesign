@@ -1,0 +1,128 @@
+{
+  "title": "Escolha o mundo visual da OMNIS",
+  "question": "O sorteio atribuiu o Álbum de figurinhas. Manter, escolher uma alternativa ou sortear de novo.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Álbum de figurinhas",
+      "kicker": "THE ROLL",
+      "lineage": "Álbuns de figurinhas da Copa, figurinha brilhante, troca no recreio",
+      "thesis": "A OMNIS como um álbum que a comunidade completa toda semana: cada debate é uma página de confronto.",
+      "palette": ["#120d1a", "#da4bfc", "#00e0f7", "#f4efe6"],
+      "materials": ["papel couché impresso", "figurinha brilhante holográfica (o gradiente da marca vira foil)", "cantos destacáveis e numeração"],
+      "viewport": "Página dupla 'Confronto da semana': duas figurinhas dos debatedores coladas, o slot vazio numerado 'sua figurinha' e Entrar no Discord como colar a figurinha; Φ em foil.",
+      "risk": "Vira fantasia infantil se as figurinhas forem fofas; exige foil com física real e tipografia séria.",
+      "raised": [
+        { "from": "challenger-azulejo", "raise": "Toda composição encaixa em slots inteiros de figurinha, nunca frações." },
+        { "from": "challenger-plankton", "raise": "Cada toque deixa rastro: o brilho do foil segue o dedo e a inclinação e se apaga." },
+        { "from": "challenger-nixie", "raise": "Números são eventos físicos: contagem regressiva e numeração rolam como dígitos mecânicos." },
+        { "from": "challenger-gameboy", "raise": "Um marcador persistente sempre aponta o próximo passo: o slot vazio do Discord." }
+      ],
+      "wireframe": { "cols": 12, "rows": 10, "regions": [
+        { "label": "capa / nav", "x": 0, "y": 0, "w": 12, "h": 1 },
+        { "label": "página: confronto (2 figurinhas)", "x": 0, "y": 1, "w": 6, "h": 7 },
+        { "label": "slot vazio: sua figurinha → Discord", "x": 6, "y": 1, "w": 6, "h": 7, "accent": true },
+        { "label": "próximas páginas do álbum", "x": 0, "y": 8, "w": 12, "h": 2 }
+      ] }
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Arena circular",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Estúdio redondo de programa de entrevistas da TV brasileira",
+      "thesis": "O debate como arena vista de cima: o anel Φ é o palco, a plateia ocupa a arquibancada, a luz decide quem fala.",
+      "palette": ["#07060a", "#da4bfc", "#00e0f7", "#efeae0"],
+      "materials": ["luz de estúdio em cone", "piso escuro polido", "anel de LED", "arquibancada"],
+      "viewport": "Planta da arena: anel Φ aceso no centro, tese em violeta e antítese em ciano, plateia em pontos ao redor, contagem e Entrar no palco.",
+      "risk": "Familiar: é onde a maioria das versões dark + neon do tema cai, perto do que você rejeitou.",
+      "wireframe": { "cols": 12, "rows": 10, "regions": [
+        { "label": "nav", "x": 0, "y": 0, "w": 12, "h": 1 },
+        { "label": "tese", "x": 0, "y": 2, "w": 3, "h": 5 },
+        { "label": "arena Φ (WebGL)", "x": 3, "y": 1, "w": 6, "h": 7, "accent": true },
+        { "label": "antítese + contagem", "x": 9, "y": 2, "w": 3, "h": 5 },
+        { "label": "Entrar no palco", "x": 4, "y": 8, "w": 4, "h": 1 }
+      ] }
+    },
+    {
+      "id": "challenger-telop",
+      "kind": "challenger",
+      "catalogId": "variety-telop-caption-field",
+      "label": "Legendas de reação",
+      "verdict": "competitive",
+      "lineage": "Legendas de programa de variedades e cortes de TikTok",
+      "thesis": "Cada debate vira corte com legendas que pulam no tamanho da emoção: CHANGE MY MIND gigante, o murmúrio miúdo.",
+      "palette": ["#0d0d0d", "#ffe14d", "#ff3b6b", "#00e0f7", "#da4bfc"],
+      "materials": ["tipo com contorno grosso e sombra", "vídeo do orb e do valorant por trás"],
+      "viewport": "Orb em vídeo em tela cheia, bordões explodindo em escala e rotação, o próximo debate como legenda principal, Discord como legenda fixa.",
+      "case": "Linguagem nativa do TikTok, onde o público vive; perde em clareza para agenda e calendário.",
+      "risk": "Cansa rápido se tudo grita; precisa de hierarquia severa.",
+      "hero": "https://impeccable.style/worlds/cards/variety-telop-caption-field-hero.webp",
+      "wireframe": { "cols": 12, "rows": 10, "regions": [
+        { "label": "vídeo orb tela cheia", "x": 0, "y": 0, "w": 12, "h": 10 },
+        { "label": "legenda: próximo debate", "x": 1, "y": 3, "w": 8, "h": 3, "accent": true },
+        { "label": "bordão", "x": 7, "y": 1, "w": 4, "h": 2 },
+        { "label": "Discord fixo", "x": 1, "y": 8, "w": 4, "h": 1 }
+      ] }
+    },
+    {
+      "id": "challenger-azulejo", "kind": "challenger", "catalogId": "architecture-places-azulejo-station-hall",
+      "label": "Saguão de azulejos", "verdict": "declined", "lineage": "Painéis de azulejo em estações",
+      "thesis": "A história da OMNIS em painéis de cobalto sobre branco.", "palette": ["#f4f1ea", "#1d3f9c", "#d8a630"],
+      "materials": ["azulejo esmaltado", "rejunte em grade"], "viewport": "Painel narrativo atravessando a grade de azulejos.",
+      "case": "Cobalto sobre branco briga com o gradiente da marca; jovens não se reconhecem num saguão de estação.",
+      "risk": "Museológico.", "kept": "Disciplina de grade inteira.",
+      "hero": "https://impeccable.style/worlds/cards/architecture-places-azulejo-station-hall-hero.webp"
+    },
+    {
+      "id": "challenger-plankton", "kind": "challenger", "catalogId": "reefs-bioluminescent-nocturnal-plankton-wake-stars",
+      "label": "Plâncton bioluminescente", "verdict": "declined", "lineage": "Mar noturno que acende ao toque",
+      "thesis": "O toque desenha luz no escuro.", "palette": ["#020409", "#1f6bff", "#5ff2ff"],
+      "materials": ["água negra", "partículas de luz"], "viewport": "Campo escuro com rastros de luz do ponteiro.",
+      "case": "Bonito, mas não diz o que a OMNIS é; dark + neon é o clichê do nicho.",
+      "risk": "Clichê.", "kept": "Toque deixa rastro que se apaga.",
+      "hero": "https://impeccable.style/worlds/cards/reefs-bioluminescent-nocturnal-plankton-wake-stars-hero.webp"
+    },
+    {
+      "id": "challenger-ascii", "kind": "challenger", "catalogId": "medium-native-ascii-live-scene-render",
+      "label": "Cena em ASCII", "verdict": "declined", "lineage": "Render de caracteres em fósforo",
+      "thesis": "O Φ girando feito de caracteres.", "palette": ["#050505", "#33ff66"],
+      "materials": ["grade monoespaçada", "fósforo"], "viewport": "Φ em ASCII ao vivo sobre preto.",
+      "case": "Fantasia de terminal; o público não é dev.",
+      "risk": "Costume técnico.", "kept": "Conteúdo e legendas dividem a mesma grade.",
+      "hero": "https://impeccable.style/worlds/cards/medium-native-ascii-live-scene-render-hero.webp"
+    },
+    {
+      "id": "challenger-nixie", "kind": "challenger", "catalogId": "signals-instruments-nixie-laboratory-counter",
+      "label": "Contador nixie", "verdict": "declined", "lineage": "Tubos nixie de laboratório",
+      "thesis": "Relógio e contagem do palco em tubos de neon.", "palette": ["#0b0b0c", "#ff7a1a", "#6b6f75"],
+      "materials": ["vidro", "aço escurecido"], "viewport": "Banco de tubos com a contagem para o próximo debate.",
+      "case": "Relógio e contagem combinam com debates, mas laboratório não é o mundo do público.",
+      "risk": "Steampunk.", "kept": "Números como eventos físicos.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-nixie-laboratory-counter-hero.webp"
+    },
+    {
+      "id": "challenger-gameboy", "kind": "challenger", "catalogId": "digital-design-canon-gameboy-four-shade-field",
+      "label": "Game Boy quatro tons", "verdict": "declined", "lineage": "Tela de quatro verdes",
+      "thesis": "A OMNIS como cartucho.", "palette": ["#9bbc0f", "#8bac0f", "#306230", "#0f380f"],
+      "materials": ["pixel 8×8", "dither"], "viewport": "Menu de cartucho com seta piscando.",
+      "case": "Quatro verdes apagam o gradiente da marca; nostalgia de outra geração.",
+      "risk": "Retrô de novidade.", "kept": "Um marcador sempre aponta o próximo passo.",
+      "hero": "https://impeccable.style/worlds/cards/digital-design-canon-gameboy-four-shade-field-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": false },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "O padrão do nicho",
+    "thesis": "Landing gamer escura com gradiente neon, tipografia gigante e cards, feita com capricho.",
+    "palette": ["#0d0d0d", "#b455ff", "#35e0ff", "#f2f2f2"],
+    "materials": ["fundo preto", "gradiente neon", "cards"],
+    "viewport": "Headline enorme, CTA do Discord, cards de debates abaixo.",
+    "risk": "É essencialmente a versão que você rejeitou."
+  },
+  "steer": true
+}
